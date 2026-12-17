@@ -5,8 +5,25 @@
 부산 지역 음식점 정보를 검색·조회하고 리뷰와 별점, 사진, 찜 목록을 관리할 수 있는 팀 프로젝트입니다. Spring Boot 기반의 서버 렌더링 화면과 REST API를 함께 사용하며, Google 로그인, AI 추천·리뷰 요약, 공공데이터 연동, AWS 배포를 다룹니다.
 
 - **프로젝트 유형:** K-Digital Training 팀 프로젝트 (6인)
-- **GitHub:** https://github.com/Laeva95/mymatzip
-- **서비스 주소:** https://mymatzip.p-e.kr
+- **원본 저장소:** https://github.com/Laeva95/mymatzip
+- **이 저장소(포크):** https://github.com/e49r38in-lab/mymatzip
+- **운영 상태:** **현재 AWS 운영 중단(미운영)** — `https://mymatzip.p-e.kr` 도메인은 응답하지 않습니다. 아래 내용은 저장소 코드와 테스트(테스트 Java 파일 18개 · `@Test` 88개), `docs/AI코드_검증일지.md`의 코드 검증 기록(김지현 담당 22건 포함)을 기준으로 합니다.
+
+> **포크 안내** — 이 저장소는 6인 팀 프로젝트 [Laeva95/mymatzip](https://github.com/Laeva95/mymatzip)의 **포크**입니다.
+> 김지현([@e49r38in-lab](https://github.com/e49r38in-lab))은 **찜 · AI 맛집 추천 · 관리자 회원/신고 리뷰 관리**를 맡았습니다.
+
+## 김지현(@e49r38in-lab) 핵심 기여와 증거
+
+| 영역 | 구현 내용 | 주요 파일 | 관련 PR (전부 머지) |
+|---|---|---|---|
+| **찜 (Wishlist)** | 찜 등록·취소, 회원별 찜 목록, 최신순 정렬, 마이페이지 탭 | `WishlistApiController`, `WishlistService`, `WishlistRepository`, `Wishlist` | [#7](https://github.com/Laeva95/mymatzip/pull/7) · [#38](https://github.com/Laeva95/mymatzip/pull/38) · [#61](https://github.com/Laeva95/mymatzip/pull/61) |
+| **AI 맛집 추천** | OpenRouter 무료 모델 연동, 후보 선별(`AiCandidateSelector`), 별점·지역 인식, N+1 제거, 사용량 제한 | `AiRecommendService`, `AiCandidateSelector`, `AiUsageLimiter`, `FreeModelGuard` | [#7](https://github.com/Laeva95/mymatzip/pull/7) · [#38](https://github.com/Laeva95/mymatzip/pull/38) · [#91](https://github.com/Laeva95/mymatzip/pull/91) · [#94](https://github.com/Laeva95/mymatzip/pull/94) |
+| **관리자 회원·신고 리뷰 관리** | 회원 목록 정렬·페이징, 신고 리뷰 처리(리뷰는 유지하고 신고 기록만 삭제), 리뷰 관리 페이징 | `AdminService`, `AdminApiController` | [#27](https://github.com/Laeva95/mymatzip/pull/27) · [#44](https://github.com/Laeva95/mymatzip/pull/44) · [#94](https://github.com/Laeva95/mymatzip/pull/94) |
+| **AI 연동 보완** | 요약 대상에서 신고·스팸 리뷰 제외 및 요약 중 DB 트랜잭션 점유 제거, 추천 프롬프트·지역 조건 보완 | `AiRecommendService`, `AiCandidateSelector`, `AiReviewSummaryService` | [#84](https://github.com/Laeva95/mymatzip/pull/84) |
+
+- 본인 커밋 **28개** (2026-11-09 ~ 2026-11-27), 팀 6인 중 기여 **3위** · PR 19건 생성(17건 머지, 2건 닫음)
+- 관련 테스트 **8종**: `AiCandidateSelectorTest` · `AiRecommendNPlusOneTest` · `AiRecommendParseTest` · `AiRecommendPromptTest` · `AiRecommendServiceTest` · `AiUsageLimiterTest` · `FreeModelGuardTest` · `WishlistHeartTest`
+- `docs/AI코드_검증일지.md`에 김지현 담당 검증 항목 **22건** 기록
 
 ## 1. 주요 기능
 
@@ -24,14 +41,14 @@
 
 ## 2. 팀 구성 및 역할
 
-아래 역할은 **프로젝트 결과 보고서의 「02 팀 구성 및 역할」 슬라이드**를 기준으로 작성했습니다. 담당 업무는 팀 내 역할 분담을 나타내며, Git 커밋 작성자나 개인별 구현량을 단정하지 않습니다.
+아래 역할은 **프로젝트 결과 보고서의 「02 팀 구성 및 역할」 슬라이드**를 기준으로 작성했습니다. 담당 업무는 팀 내 역할 분담을 나타내며, Git 커밋 작성자나 개인별 구현량을 단정하지 않습니다. 김지현의 개별 기여 증거(PR·커밋·파일)는 상단 **김지현(@e49r38in-lab) 핵심 기여와 증거** 표에 정리했습니다.
 
 | 이름 | 역할 | 담당 업무 | 주요 기술 |
 |---|---|---|---|
 | **정운학** | 팀장 | 일정 관리, 저장소 및 PR 관리, 공통 레이아웃·메인 화면, 제출 문서 작성 | Git/GitHub, Thymeleaf |
 | **유승민** | 부팀장 | 빌드·배포 관리(CI/CD, AWS EC2·S3, MySQL RDS), 테스트 코드 작성 | GitHub Actions, AWS |
 | **권성애** | 팀원 | 맛집 게시판 CRUD, 맛집 사진 업로드, 공공데이터 API 연동 | Spring Data JPA, MultipartFile |
-| **김지현** | 팀원 | 찜 기능, AI 맛집 추천 | REST API, OpenRouter |
+| **김지현** | 팀원 | 찜 기능, AI 맛집 추천, 관리자 회원·신고 리뷰 관리 | REST API, OpenRouter |
 | **서희정** | 팀원 | 회원가입·로그인, Google 로그인, JWT 인증, 마이페이지 | Spring Security, JWT |
 | **정범석** | 팀원 | 리뷰·별점·댓글·신고, AI 리뷰 요약 | JPA, Spring AI |
 
@@ -46,8 +63,8 @@ Gradle 기반 Spring Boot 프로젝트의 빌드·배포 흐름을 관리하고,
 **권성애 · 맛집 정보 및 이미지·공공데이터**  
 맛집 게시판의 등록·조회·수정·삭제 기능을 담당하고 이미지 업로드 및 공공데이터 API 연동을 통해 음식점 정보 관리 기능을 구성했습니다.
 
-**김지현 · 찜 및 AI 맛집 추천**  
-사용자가 관심 있는 맛집을 저장하는 찜 기능과 AI 기반 맛집 추천 기능을 담당했습니다. 프로젝트에는 `WishlistService`, `AiRecommendService` 등 관련 서비스가 포함되어 있습니다.
+**김지현 · 찜, AI 맛집 추천, 관리자 회원·신고 리뷰 관리**  
+사용자가 관심 있는 맛집을 저장하는 찜 기능과 AI 기반 맛집 추천 기능, 관리자 회원 관리와 신고 리뷰 처리(신고 기록만 삭제)를 담당했습니다. 관련 파일은 `WishlistApiController`, `WishlistService`, `AiRecommendService`, `AiCandidateSelector`, `AdminService` 등이며, PR #7·#38·#84·#91·#94·#27·#44·#61과 관련 테스트 8종이 저장소에 포함되어 있습니다.
 
 **서희정 · 회원 및 인증**  
 회원가입·로그인, Google OAuth2 소셜 로그인, JWT 기반 인증과 마이페이지 기능을 담당했습니다. Spring Security를 활용한 인증·인가 구성과 사용자 정보 처리 기능이 포함됩니다.
